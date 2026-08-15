@@ -1,0 +1,12 @@
+# Despliegue aislado del VPS: gateway HTTPS de API e imágenes en APP_PORT.
+# El frontend se publica exclusivamente con GitHub Pages.
+# No une redes Docker ni modifica el despliegue de piensa_solutions.
+services:
+  web:
+    image: recetario-web-vps:latest
+    build:
+      context: ./web
+      dockerfile: Dockerfile.independent-vps
+    volumes:
+      - ${TLS_CERT_PATH:?Define TLS_CERT_PATH en .env}:/etc/ssl/recetario/fullchain.pem:ro
+      - ${TLS_KEY_PATH:?Define TLS_KEY_PATH en .env}:/etc/ssl/recetario/privkey.pem:ro

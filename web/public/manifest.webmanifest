@@ -1,0 +1,18 @@
+{
+  "name": "A fuego lento · Recetario",
+  "short_name": "Recetario",
+  "description": "Recetas de casa con fotos en cada paso",
+  "lang": "es",
+  "start_url": "./#/",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#b84628",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.git
+.github
+.env*
+.agents
+.codex
+data
+**/__pycache__
+**/*.pyc
+README.md

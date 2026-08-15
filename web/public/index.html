@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fff8ed">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="A fuego lento">
+    <meta name="description" content="Tu recetario familiar, con fotos en cada paso.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <title>A fuego lento · Recetario</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="Ir al recetario">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span>
+          <strong>A fuego lento</strong>
+          <small>recetario de casa</small>
+        </span>
+      </a>
+      <div class="desktop-actions">
+        <span id="session-user" class="session-user"></span>
+        <button id="logout-button" class="link-button session-control" type="button">Salir</button>
+        <a class="button button-primary desktop-action session-control" href="#/nueva">＋ Nueva receta</a>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <div class="loading-page" role="status">
+        <span class="spinner"></span>
+        <p>Abriendo el recetario…</p>
+      </div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Navegación principal">
+      <a href="#/" data-nav="home"><span aria-hidden="true">⌂</span>Recetas</a>
+      <a href="#/nueva" data-nav="new"><span aria-hidden="true">＋</span>Añadir</a>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

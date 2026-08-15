@@ -1,0 +1,65 @@
+name: recetario
+
+services:
+  web:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-0.0.0.0}:${APP_PORT:-8080}:${WEB_INTERNAL_PORT:-80}"
+    depends_on:
+      recipe-api:
+        condition: service_healthy
+      media-service:
+        condition: service_healthy
+    mem_limit: 32m
+
+  recipe-api:
+    build:
+      context: .
+      dockerfile: services/recipe-api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_PATH: /data/recipes.db
+      APP_ENV: ${APP_ENV:-development}
+      AUTH_SECRET: ${AUTH_SECRET:-local-only-change-this-secret}
+      TOKEN_TTL_HOURS: ${TOKEN_TTL_HOURS:-24}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      ANDREA_PASSWORD_HASH: ${ANDREA_PASSWORD_HASH:-pbkdf2_sha256:310000:2f0723db86ee57b5ab342f152c0bb169:1d7592de8927efae4251f01e9f3ff696d1a0ebcbd9f590c126a85494a1a682a9}
+      EDUARDO_PASSWORD_HASH: ${EDUARDO_PASSWORD_HASH:-pbkdf2_sha256:310000:79e40e989c2c95c2b57807401666b075:ea3af9bbd94b88fc1466d1838ea39f4edae20f0f37a76c5ac12b89440d2f5829}
+    volumes:
+      - recipe_data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    mem_limit: 128m
+
+  media-service:
+    build:
+      context: .
+      dockerfile: services/media-service/Dockerfile
+    restart: unless-stopped
+    environment:
+      MEDIA_ROOT: /data/images
+      APP_ENV: ${APP_ENV:-development}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-15}
+      MAX_IMAGE_EDGE: ${MAX_IMAGE_EDGE:-1800}
+      JPEG_QUALITY: ${JPEG_QUALITY:-84}
+      AUTH_SECRET: ${AUTH_SECRET:-local-only-change-this-secret}
+      TOKEN_TTL_HOURS: ${TOKEN_TTL_HOURS:-24}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    volumes:
+      - media_data:/data/images
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    mem_limit: 192m
+
+volumes:
+  recipe_data:
+  media_data:
